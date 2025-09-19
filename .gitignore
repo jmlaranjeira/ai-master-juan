@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Data/Artifacts
+10-ml-classic/data/
+**/artifacts/
+30-llm-rag/indexes/
+
+# Misc
+.idea/
+.vscode/
+.DS_Store
