@@ -35,4 +35,3 @@ Monorepo para mi Máster autodidacta en IA: fundamentos → ML clásico → DL �
 
 ## Roadmap
 Consulta `docs/roadmap.md` y `docs/backlog.md`.
-

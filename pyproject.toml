@@ -46,4 +46,3 @@ requests = "^2.32.0"
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
-

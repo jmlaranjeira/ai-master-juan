@@ -1,16 +1,17 @@
 from __future__ import annotations
+
 from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import classification_report, roc_auc_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from sklearn.ensemble import RandomForestClassifier
 
 ARTIFACTS = Path(__file__).resolve().parents[1] / "artifacts"
 ARTIFACTS.mkdir(parents=True, exist_ok=True)
@@ -21,9 +22,7 @@ N = 1000
 X_num = np.random.randn(N, 3)
 X_cat = np.random.choice(["a", "b", "c"], size=(N, 1))
 y = (
-    X_num[:, 0]
-    + 0.5 * (X_cat[:, 0] == "a").astype(float)
-    + np.random.randn(N) * 0.5
+    X_num[:, 0] + 0.5 * (X_cat[:, 0] == "a").astype(float) + np.random.randn(N) * 0.5
     > 0
 ).astype(int)
 
@@ -39,11 +38,18 @@ cat_feats = ["cat1"]
 
 pre = ColumnTransformer(
     transformers=[
-        ("num", Pipeline([("imp", SimpleImputer()), ("sc", StandardScaler())]), num_feats),
+        (
+            "num",
+            Pipeline([("imp", SimpleImputer()), ("sc", StandardScaler())]),
+            num_feats,
+        ),
         (
             "cat",
             Pipeline(
-                [("imp", SimpleImputer(strategy="most_frequent")), ("oh", OneHotEncoder())]
+                [
+                    ("imp", SimpleImputer(strategy="most_frequent")),
+                    ("oh", OneHotEncoder()),
+                ]
             ),
             cat_feats,
         ),
@@ -68,4 +74,3 @@ print({"roc_auc": auc})
 
 joblib.dump(pipe, ARTIFACTS / "model.joblib")
 print(f"Saved model → {ARTIFACTS / 'model.joblib'}")
-

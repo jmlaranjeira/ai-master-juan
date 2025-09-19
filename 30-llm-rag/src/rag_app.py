@@ -1,8 +1,11 @@
 from __future__ import annotations
-from pathlib import Path
+
 from dataclasses import dataclass
+from pathlib import Path
+
 from transformers import pipeline
-from .rag_pipeline import build_index, search, RAGIndex
+
+from .rag_pipeline import RAGIndex, build_index, search
 
 DOCS_DIR = Path("30-llm-rag/corpus")
 DOCS_DIR.mkdir(parents=True, exist_ok=True)
@@ -60,4 +63,3 @@ if __name__ == "__main__":
         docs = load_docs()
     rag = build_index(docs)
     print(answer("¿Cuál es el horario?", rag))
-

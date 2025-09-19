@@ -21,4 +21,3 @@ uvicorn services.api.main:app --reload
 
 ## Limitaciones y trabajo futuro
 Riesgos, deuda técnica, siguientes experimentos.
-

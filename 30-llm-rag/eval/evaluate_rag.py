@@ -1,19 +1,25 @@
 from __future__ import annotations
-from ragas import evaluate
-from ragas.metrics import faithfulness, answer_relevancy, context_precision, context_recall
+
 from datasets import Dataset
+from ragas import evaluate
+from ragas.metrics import (
+    answer_relevancy,
+    context_precision,
+    context_recall,
+    faithfulness,
+)
 
 
-# Espera un dataset con columnas: question, answer, contexts
-# contexts es list[str]
 def eval_rag(records: list[dict]):
     ds = Dataset.from_list(records)
-    result = evaluate(ds, metrics=[faithfulness, answer_relevancy, context_precision, context_recall])
+    result = evaluate(
+        ds,
+        metrics=[faithfulness, answer_relevancy, context_precision, context_recall],
+    )
     return result
 
 
 if __name__ == "__main__":
-    # Ejemplo mínimo
     recs = [
         {
             "question": "¿Horario de la tienda?",
@@ -22,4 +28,3 @@ if __name__ == "__main__":
         }
     ]
     print(eval_rag(recs))
-

@@ -8,4 +8,3 @@ M7–M8: MLOps (MLflow, despliegue, observabilidad).
 M9–M12: Capstone (Agua Dulce / Dogcatcher) + portfolio.
 
 Rúbrica global: suficiente → bien → excelente (definidas en el plan).
-

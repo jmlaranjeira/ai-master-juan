@@ -16,4 +16,3 @@
 **Coste**
 - [ ] Estimación de coste por 1k req
 - [ ] Presupuesto y límites configurados
-

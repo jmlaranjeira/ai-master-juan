@@ -23,4 +23,3 @@ jobs:
         run: python 40-mlops/pipelines/train_register.py
       - name: Promote to Staging
         run: python 40-mlops/pipelines/promote_on_metric.py
-

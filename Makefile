@@ -6,7 +6,7 @@ setup:
 
 check:
 	pre-commit run --all-files
-	pytest -q --maxfail=1 --disable-warnings
+	PYTHONPATH=. poetry run pytest -q --maxfail=1 --disable-warnings
 
 train-classic:
 	python 10-ml-classic/src/train_sklearn_tabular.py
@@ -44,4 +44,3 @@ mlflow-train-register:
 
 mlflow-promote:
 	python 40-mlops/pipelines/promote_on_metric.py
-

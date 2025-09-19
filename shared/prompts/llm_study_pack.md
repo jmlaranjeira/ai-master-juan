@@ -11,4 +11,3 @@ Dado este set Q/A y mis respuestas, calcula recall@k y faithfulness. Sugiere 5 m
 
 ## Seguridad
 Genera 20 pruebas de inyección específicas para este dominio y evalúa mis guardrails.
-

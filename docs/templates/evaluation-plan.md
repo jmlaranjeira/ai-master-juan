@@ -10,4 +10,3 @@
 2. Ejecuta ablations (1 cambio por experimento)
 3. Registra resultados en MLflow con params/metrics
 4. Degrada/Promueve según umbrales y deltas
-

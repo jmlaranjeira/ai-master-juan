@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -6,11 +7,12 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
-from torchvision import datasets, transforms
 from torch.utils.tensorboard import SummaryWriter
+from torchvision import datasets, transforms
 
 try:
     import mlflow
+
     MLFLOW = True
 except Exception:
     MLFLOW = False
@@ -70,8 +72,18 @@ def train(cfg: Config = Config()):
         ]
     )
 
-    tr = datasets.CIFAR10(root="20-deep-learning/experiments/data", train=True, transform=tfm, download=True)
-    te = datasets.CIFAR10(root="20-deep-learning/experiments/data", train=False, transform=tfm_val, download=True)
+    tr = datasets.CIFAR10(
+        root="20-deep-learning/experiments/data",
+        train=True,
+        transform=tfm,
+        download=True,
+    )
+    te = datasets.CIFAR10(
+        root="20-deep-learning/experiments/data",
+        train=False,
+        transform=tfm_val,
+        download=True,
+    )
     tr_dl = DataLoader(tr, batch_size=cfg.batch_size, shuffle=True, num_workers=2)
     val_dl = DataLoader(te, batch_size=cfg.batch_size, shuffle=False, num_workers=2)
 
@@ -85,7 +97,9 @@ def train(cfg: Config = Config()):
     if MLFLOW:
         mlflow.set_experiment("cifar10")
         mlflow.start_run()
-        mlflow.log_params({"batch_size": cfg.batch_size, "epochs": cfg.epochs, "lr": cfg.lr})
+        mlflow.log_params(
+            {"batch_size": cfg.batch_size, "epochs": cfg.epochs, "lr": cfg.lr}
+        )
 
     for epoch in range(cfg.epochs):
         model.train()
@@ -120,7 +134,12 @@ def train(cfg: Config = Config()):
         writer.add_scalars("acc", {"train": train_acc, "val": val_acc}, epoch)
         if MLFLOW:
             mlflow.log_metrics(
-                {"train_loss": train_loss, "val_loss": val_loss, "train_acc": train_acc, "val_acc": val_acc},
+                {
+                    "train_loss": train_loss,
+                    "val_loss": val_loss,
+                    "train_acc": train_acc,
+                    "val_acc": val_acc,
+                },
                 step=epoch,
             )
 
@@ -143,4 +162,3 @@ def train(cfg: Config = Config()):
 
 if __name__ == "__main__":
     train()
-

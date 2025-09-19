@@ -995,4 +995,3 @@ Genera 20 pruebas de inyección específicas para este dominio y evalúa mis gua
 - [ ] `rag-eval` generando `eval_records.json` y corriendo RAGAS.
 - [ ] `mlflow-train-register` + `mlflow-promote` (revisar UI en `make mlflow`).
 - [ ] Completar `release-readiness` antes de cada entrega.
-

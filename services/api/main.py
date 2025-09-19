@@ -1,8 +1,9 @@
+import pathlib
+
+import joblib
+import numpy as np
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import numpy as np
-import joblib
-import pathlib
 
 app = FastAPI(title="AI Master – Inference API")
 
@@ -42,4 +43,3 @@ def predict(inp: Input):
     else:
         y = model.predict(X).tolist()
     return {"prediction": y}
-

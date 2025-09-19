@@ -30,4 +30,3 @@
 - [ ] Diseño detallado + KPIs de negocio.
 - [ ] Implementación, demo, y guía de despliegue "one-click".
 - [ ] Post técnico con resultados y ROI.
-

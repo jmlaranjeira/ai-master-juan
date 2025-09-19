@@ -1,6 +1,7 @@
 from __future__ import annotations
-from pathlib import Path
+
 import json
+from pathlib import Path
 
 CORPUS = Path("30-llm-rag/corpus")
 OUT = Path("30-llm-rag/eval/eval_records.json")
@@ -17,7 +18,8 @@ if __name__ == "__main__":
         contexts.append(p.read_text(encoding="utf-8"))
 
     # RAGAS espera lista de dicts: question, answer, contexts(list[str])
-    records = [{"question": qa["q"], "answer": qa["a"], "contexts": contexts} for qa in QAS]
+    records = [
+        {"question": qa["q"], "answer": qa["a"], "contexts": contexts} for qa in QAS
+    ]
     OUT.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Saved → {OUT}")
-

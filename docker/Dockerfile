@@ -9,4 +9,3 @@ COPY 10-ml-classic/artifacts /app/10-ml-classic/artifacts
 
 EXPOSE 8000
 CMD ["uvicorn", "services.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
-
